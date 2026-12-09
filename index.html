@@ -411,13 +411,13 @@
                 text-align: center;
             }
 
-            .ev-line .when {
+            .ev-line .name {
                 font-size: clamp(1.4rem, 5.4vw, 2rem);
                 font-weight: 800;
                 line-height: 1.15;
             }
 
-            .ev-line .what {
+            .ev-line .date {
                 font-size: 1rem;
                 opacity: .78;
             }
@@ -510,8 +510,8 @@
         <section class="event" aria-label="Nächstes Mal" hidden>
             <a class="ev-line" data-link href="#">
                 <span class="lbl">Nächstes Mal</span>
-                <span class="when" data-ev="when"></span>
-                <span class="what" data-ev="what"></span>
+                <span class="name" data-ev="name"></span>
+                <span class="date" data-ev="date"></span>
                 <svg class="sq" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M3 7c11-7 18 6 29 0s18 6 29 0 18 6 29 0 18 6 29 0 18 6 29 0 18 6 29 0"/>
                 </svg>
@@ -734,12 +734,12 @@
                     minute: '2-digit'
                 }) + ' Uhr';
                 const V = {
-                    when: f({
+                    name: EVENT.title,
+                    date: f({
                         weekday: 'short',
                         day: 'numeric',
                         month: 'long'
-                    }).replace(',', '') + ' · ' + time,
-                    what: EVENT.title + ' · ' + EVENT.place
+                    }).replace(',', '') + ' · ' + time + ' · ' + EVENT.place
                 };
                 document.querySelectorAll('[data-ev]').forEach(el => el.textContent = V[el.dataset.ev]);
                 document.querySelectorAll('[data-link]').forEach(a => {
